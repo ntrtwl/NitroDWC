@@ -1,6 +1,8 @@
 #ifndef DWC_ERROR_H_
 #define DWC_ERROR_H_
 
+#include <nitro/types.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif
