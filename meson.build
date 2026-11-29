@@ -46,6 +46,13 @@ if mwrap_sdk != 'default'
     c_args += ['-wrap:sdk', mwrap_sdk]
 endif
 
+mwrap_enc = get_option('mwrap_enc')
+if mwrap_enc != 'default'
+    enc_c_args = c_args + ['-wrap:sdk', mwrap_enc]
+else
+    enc_c_args = c_args
+endif
+
 add_project_arguments(c_args,
     language: 'c',
     native: false
