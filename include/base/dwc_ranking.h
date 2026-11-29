@@ -5,6 +5,9 @@
 extern "C" {
 #endif
 
+#include <nitro/types.h>
+#include <base/dwc_account.h>
+
 #define DWC_RNK_DATA_MAX        764
 #define DWC_RNK_CATEGORY_MAX    1000
 #define DWC_RNK_ORDER_ASC       0
