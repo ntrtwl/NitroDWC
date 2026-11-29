@@ -1,9 +1,12 @@
-#ifndef DWC_RANKSESSION_H_
-#define DWC_RANKSESSION_H_
+#ifndef DWC_RANKSESSION_H
+#define DWC_RANKSESSION_H
 
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+#include <base/dwc_ranking.h>
+#include <nitro/types.h>
 
 typedef enum {
     DWCi_RANKING_SESSION_STATE_CANCELED,
@@ -27,33 +30,19 @@ typedef enum {
 void DWCi_RankingSessionInitialize(BOOL releaseserver);
 void DWCi_RankingSessionShutdown(void);
 
-BOOL DWCi_RankingValidateKey(const char * gamename,
-                             const char * secretkey,
-                             u32 key1,
-                             u32 key2,
-                             u32 key3,
-                             u32 key4);
+BOOL DWCi_RankingValidateKey(const char *gamename, const char *secretkey, u32 key1, u32 key2, u32 key3, u32 key4);
 
-DWCiRankingSessionResult DWCi_RankingSessionPutAsync(u32 category,
-                                                     s32 pid,
-                                                     DWCRnkRegion region,
-                                                     s32 score,
-                                                     void * data,
-                                                     u32 size);
+DWCiRankingSessionResult DWCi_RankingSessionPutAsync(u32 category, s32 pid, DWCRnkRegion region, s32 score, void *data, u32 size);
 
-DWCiRankingSessionResult DWCi_RankingSessionGetAsync(DWCRnkGetMode mode,
-                                                     u32 category,
-                                                     s32 pid,
-                                                     DWCRnkRegion region,
-                                                     DWCRnkGetParam * param);
+DWCiRankingSessionResult DWCi_RankingSessionGetAsync(DWCRnkGetMode mode, u32 category, s32 pid, DWCRnkRegion region, DWCRnkGetParam *param);
 
 DWCiRankingSessionState DWCi_RankingSessionProcess(void);
 
-void * DWCi_RankingSessionGetResponse(u32 * size);
+void *DWCi_RankingSessionGetResponse(u32 *size);
 void DWCi_RankingSessionCancel(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-#endif
+#endif // DWC_RANKSESSION_H
